@@ -1,0 +1,5 @@
+Contact: mailto:info@pinguva.ch
+Expires: 2027-11-27T00:00:00.000Z
+Preferred-Languages: de, en
+Canonical: https://www.pinguva.ch/.well-known/security.txt
+Policy: https://www.pinguva.ch/datenschutz.html

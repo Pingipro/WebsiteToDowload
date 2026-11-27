@@ -1,16 +1,5 @@
 // Pinguva – Startseite
 
-// GoatCounter-Code (ohne Cookies). Leer = keine Statistik.
-const GOATCOUNTER = "";
-
-if (GOATCOUNTER) {
-  const script = document.createElement("script");
-  script.async = true;
-  script.src = "https://gc.zgo.at/count.js";
-  script.dataset.goatcounter = `https://${GOATCOUNTER}.goatcounter.com/count`;
-  document.body.appendChild(script);
-}
-
 // Navigation bekommt beim Scrollen einen Hintergrund
 const nav = document.getElementById("nav");
 

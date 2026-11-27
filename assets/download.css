@@ -322,3 +322,10 @@ details[open] summary::after {
 main {
   padding-bottom: clamp(56px, 8vw, 96px);
 }
+
+.bedingungen {
+  margin-top: 14px;
+  font-size: 13px;
+  opacity: .75;
+}
+.bedingungen a { color: inherit; text-decoration: underline; }
