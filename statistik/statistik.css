@@ -1,0 +1,368 @@
+/* Pinguva – Statistik-Dashboard */
+:root {
+  --wrap: 1080px;
+  --gruen: #3fb68b;
+  --blau-hell: #4cb3dc;
+  --gelb: #e0b84c;
+  --spur: rgba(255, 255, 255, 0.07);
+}
+body::before {
+  height: 380px;
+}
+.unter {
+  color: var(--ink-3);
+  font-weight: 500;
+  margin-left: 4px;
+}
+main.wrap {
+  padding-top: 28px;
+  padding-bottom: 64px;
+}
+[hidden] {
+  display: none !important;
+}
+button.btn {
+  cursor: pointer;
+  background: transparent;
+  color: var(--ink);
+}
+button.btn:disabled {
+  opacity: 0.5;
+  cursor: progress;
+}
+.kopfzeile h1 {
+  font-size: clamp(1.6rem, 4vw, 2.3rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  margin: 0 0 6px;
+}
+.stand {
+  color: var(--ink-3);
+  margin: 0 0 28px;
+  font-size: 0.95rem;
+}
+section {
+  margin-bottom: 28px;
+}
+h2 {
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+  margin: 0 0 14px;
+}
+.klein {
+  color: var(--ink-3);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+p.klein {
+  margin: -8px 0 16px;
+}
+.abschnitt-kopf {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.link-knopf {
+  background: none;
+  border: 0;
+  color: var(--blau-hell);
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+  padding: 4px 0;
+}
+.link-knopf:hover {
+  text-decoration: underline;
+}
+
+/* Hinweis zur Einrichtung */
+.hinweis-box {
+  border: 1px solid rgba(224, 184, 76, 0.4);
+  background: rgba(224, 184, 76, 0.07);
+  border-radius: 16px;
+  padding: 18px 22px;
+  margin-bottom: 28px;
+}
+.hinweis-box h2 {
+  color: var(--gelb);
+}
+.hinweis-box ol {
+  margin: 0 0 10px;
+  padding-left: 1.2em;
+}
+.hinweis-box li {
+  margin-bottom: 6px;
+}
+.hinweis-box p {
+  margin: 0;
+  color: var(--ink-2);
+}
+code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  background: rgba(255, 255, 255, 0.07);
+  padding: 1px 6px;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+
+/* Ziele */
+.ziel-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  margin-bottom: 16px;
+}
+.ziel-form label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.9rem;
+  color: var(--ink-2);
+}
+.ziel-form input {
+  width: 130px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+.ziele {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+.ziel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px 22px;
+}
+.ziel.erreicht {
+  border-color: rgba(63, 182, 139, 0.55);
+  box-shadow: 0 0 0 1px rgba(63, 182, 139, 0.2), 0 0 40px -12px rgba(63, 182, 139, 0.5);
+}
+.ziel-titel {
+  color: var(--ink-2);
+  font-size: 0.95rem;
+  margin: 0 0 6px;
+}
+.ziel-zahl {
+  font-size: 2.6rem;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.ziel-zahl small {
+  font-size: 1rem;
+  font-weight: 450;
+  color: var(--ink-3);
+  letter-spacing: 0;
+  margin-left: 6px;
+}
+.balken {
+  height: 10px;
+  border-radius: 99px;
+  background: var(--spur);
+  overflow: hidden;
+  margin: 16px 0 10px;
+}
+.balken > i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--blau-hell);
+  transition: width 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ziel.erreicht .balken > i {
+  background: var(--gruen);
+}
+.ziel-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--ink-3);
+}
+.ziel-info b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.ziel.erreicht .ziel-info b {
+  color: var(--gruen);
+}
+.prognose {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: var(--ink-2);
+}
+.zaehler-knoepfe {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.zaehler-knoepfe button {
+  width: 38px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--line-2);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.zaehler-knoepfe button:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Kennzahlen */
+.kacheln {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.kachel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+.kachel .wert {
+  font-size: 1.7rem;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+.kachel .name {
+  color: var(--ink-3);
+  font-size: 0.88rem;
+}
+.leer {
+  color: var(--ink-3);
+}
+
+/* Trichter */
+.trichter {
+  display: grid;
+  gap: 10px;
+}
+.stufe {
+  display: grid;
+  grid-template-columns: minmax(120px, 190px) 1fr auto;
+  gap: 12px;
+  align-items: center;
+  font-size: 0.95rem;
+}
+.stufe .spur {
+  height: 26px;
+  background: var(--spur);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.stufe .spur i {
+  display: block;
+  height: 100%;
+  background: var(--blau-hell);
+  border-radius: 6px;
+  min-width: 2px;
+}
+.stufe .zahl {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  min-width: 90px;
+}
+.stufe .zahl span {
+  color: var(--ink-3);
+  font-size: 0.85rem;
+  margin-left: 6px;
+}
+
+/* Diagramme */
+.diagramm svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.diagramm .achse {
+  fill: var(--ink-3);
+  font-size: 11px;
+  font-family: var(--f);
+}
+.diagramm .gitter {
+  stroke: var(--line);
+}
+.diagramm .s1 {
+  fill: var(--blau-hell);
+}
+.diagramm .s2 {
+  fill: var(--gelb);
+}
+.diagramm .linie {
+  fill: none;
+  stroke: var(--blau-hell);
+  stroke-width: 2;
+}
+.diagramm .punkt-l {
+  fill: var(--blau-hell);
+}
+.diagramm .wertlabel {
+  fill: var(--ink-2);
+  font-size: 11px;
+  font-family: var(--f);
+}
+.diagramm rect:hover {
+  opacity: 0.8;
+}
+.legende {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--ink-2);
+  font-size: 0.88rem;
+  margin: -6px 0 12px;
+}
+.punkt {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  display: inline-block;
+}
+.punkt.p1 {
+  background: var(--blau-hell);
+}
+.punkt.p2 {
+  background: var(--gelb);
+  margin-left: 10px;
+}
+.fehler {
+  color: var(--gelb);
+  font-size: 0.95rem;
+}
+.fuss {
+  color: var(--ink-3);
+  font-size: 0.85rem;
+  margin-top: 36px;
+}
+
+@media (max-width: 560px) {
+  .kacheln {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .stufe {
+    grid-template-columns: 1fr auto;
+  }
+  .stufe .spur {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .top .btn {
+    padding: 8px 12px;
+  }
+}
