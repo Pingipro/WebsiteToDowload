@@ -1,7 +1,5 @@
 // Pinguva – Startseite
 
-// Besucherzählung: siehe assets/zaehler.js
-
 // Navigation bekommt beim Scrollen einen Hintergrund
 const nav = document.getElementById("nav");
 
