@@ -902,3 +902,7 @@ footer .claim {
   max-width: 340px;
   margin-top: 14px;
 }
+.preis .betrag .klein {
+  letter-spacing: 0;
+  margin-left: 4px;
+}
